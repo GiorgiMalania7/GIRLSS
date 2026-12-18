@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="ka">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>სლიფოვერის ღამე</title>
+<meta name="claude:search" content="Animated night-sky party website for a sleepover of four girls. It has a spinning truth-or-dare wheel, group games for everyone to play on one screen (tap battle, hold-together, charades, who-is-most-likely), a crystal ball, a mission checklist and a personal letter for each girl. Dark starry look with confetti, in Georgian.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Georgian:wght@400;600;800&family=Noto+Serif+Georgian:wght@600;800&display=swap" rel="stylesheet">
+<style>
+/* Plan: one midnight world. Mari rose, Elene gold, Nino mint, Ani lilac. Mobile-first, bottom tab bar, full-screen game layer. */
+:root{--bg:#0b0720;--bg2:#1b1042;--ink:#f7f2ff;--mute:#b9aedb;--rose:#ff5c9d;--gold:#ffc857;--mint:#4ff0c1;--lilac:#b69cff;--card:rgba(255,255,255,.07);--line:rgba(255,255,255,.14);--sans:'Noto Sans Georgian',system-ui,sans-serif;--serif:'Noto Serif Georgian',Georgia,serif;color-scheme:dark}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;min-height:100%}
+body{background:radial-gradient(1200px 800px at 80% -10%,#3a1c7a 0%,transparent 60%),radial-gradient(900px 700px at 0% 100%,#5a1b60 0%,transparent 55%),var(--bg);color:var(--ink);font-family:var(--sans);line-height:1.55;overflow-x:hidden}
+canvas.layer{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
+#bg{z-index:0}#fx{z-index:200}
+button{font:inherit;color:inherit;cursor:pointer;border:0}
+button:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+h1,h2,h3,p{margin:0;text-wrap:balance}
+.app{position:relative;z-index:1;max-width:980px;margin:0 auto;padding:16px 16px 110px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:6px 0 14px}
+.brand{font-family:var(--serif);font-weight:800;font-size:18px;letter-spacing:.02em;color:var(--gold)}
+.clock{font-variant-numeric:tabular-nums;color:var(--mute);font-size:14px}
+.tools{display:flex;gap:8px;align-items:center}
+.icon{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:8px 12px;font-size:14px}
+.screen{display:none}.screen.on{display:block;animation:rise .6s cubic-bezier(.2,.8,.2,1)}
+@keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+.nav{position:fixed;left:0;right:0;bottom:0;z-index:50;display:flex;justify-content:center;padding:10px 12px calc(10px + env(safe-area-inset-bottom))}
+.nav div{display:flex;gap:4px;background:rgba(20,10,50,.82);backdrop-filter:blur(14px);border:1px solid var(--line);border-radius:22px;padding:6px;width:100%;max-width:520px}
+.nav button{flex:1;background:none;border-radius:16px;padding:9px 4px;font-size:13px;font-weight:600;color:var(--mute);display:flex;flex-direction:column;align-items:center;gap:2px;transition:.25s}
+.nav button b{font-size:18px;line-height:1}
+.nav button.on{background:linear-gradient(135deg,var(--rose),var(--lilac));color:#1a0b33}
+/* hero */
+.hero{display:grid;gap:22px;justify-items:center;text-align:center;padding:8px 0 10px}
+.moon{width:112px;height:112px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fffbe6,#ffe6a3 55%,#e7b866);box-shadow:0 0 60px 14px rgba(255,214,120,.35),0 0 140px 40px rgba(255,170,220,.15);position:relative;animation:float 6s ease-in-out infinite;cursor:pointer;border:0;padding:0}
+.moon i{position:absolute;border-radius:50%;background:rgba(190,140,60,.28)}
+.moon i:nth-child(1){width:26px;height:26px;left:62px;top:20px}.moon i:nth-child(2){width:16px;height:16px;left:26px;top:58px}.moon i:nth-child(3){width:22px;height:22px;left:60px;top:70px}
+@keyframes float{50%{transform:translateY(-14px) rotate(3deg)}}
+h1.title{font-family:var(--serif);font-weight:800;font-size:clamp(40px,11vw,92px);line-height:1.05;letter-spacing:-.01em}
+h1.title span{display:inline-block;animation:wave 2.4s ease-in-out infinite;background:linear-gradient(180deg,#fff,var(--gold) 55%,var(--rose));-webkit-background-clip:text;background-clip:text;color:transparent}
+@keyframes wave{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+.sub{color:var(--mute);font-size:clamp(15px,3.6vw,19px);max-width:560px}
+.chips{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
+.chip{--c:#fff;padding:12px 22px;border-radius:999px;font-weight:800;font-size:18px;color:#1a0b33;background:var(--c);box-shadow:0 8px 30px -6px var(--c);animation:bob 3.2s ease-in-out infinite}
+.chip:nth-child(2){animation-delay:-.8s}.chip:nth-child(3){animation-delay:-1.6s}.chip:nth-child(4){animation-delay:-2.4s}
+@keyframes bob{50%{transform:translateY(-9px) rotate(-2deg)}}
+.big{background:linear-gradient(135deg,var(--rose),#ff8a5c);color:#2a0820;font-weight:800;font-size:18px;padding:16px 30px;border-radius:20px;box-shadow:0 12px 34px -10px var(--rose);transition:transform .15s}
+.big:active{transform:scale(.95)}
+.ghost{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 20px;font-weight:600}
+.ribbon{overflow:hidden;white-space:nowrap;border-block:1px solid var(--line);margin:22px -16px;padding:10px 0;color:var(--gold);font-weight:600}
+.ribbon div{display:inline-block;animation:slide 26s linear infinite;padding-left:100%}
+@keyframes slide{to{transform:translateX(-100%)}}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:26px;padding:22px;backdrop-filter:blur(6px)}
+.happy{display:grid;gap:14px;justify-items:center;text-align:center}
+.hbtn{width:140px;height:140px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ffb3d1,var(--rose) 60%,#c2185b);box-shadow:0 0 0 0 rgba(255,92,157,.6);animation:pulse 2s infinite;font-weight:800;font-size:17px;color:#fff;line-height:1.2}
+.hbtn:active{transform:scale(.92)}
+@keyframes pulse{70%{box-shadow:0 0 0 30px rgba(255,92,157,0)}100%{box-shadow:0 0 0 0 rgba(255,92,157,0)}}
+.hmsg{min-height:52px;font-family:var(--serif);font-size:19px;color:var(--gold)}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:18px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:14px 8px;text-align:center}
+.stat b{display:block;font-size:30px;font-family:var(--serif);color:var(--mint);font-variant-numeric:tabular-nums}
+.stat small{color:var(--mute)}
+h2.h{font-family:var(--serif);font-size:clamp(26px,6vw,40px);margin:8px 0 6px}
+.lead{color:var(--mute);margin-bottom:20px;max-width:560px}
+/* letters */
+.env-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px}
+.envc{--c:#fff;position:relative;border-radius:24px;padding:26px 18px 22px;text-align:center;background:linear-gradient(160deg,color-mix(in srgb,var(--c) 30%,transparent),rgba(255,255,255,.04));border:1px solid color-mix(in srgb,var(--c) 55%,transparent);transition:transform .25s,box-shadow .25s;overflow:hidden}
+.envc:hover{transform:translateY(-6px) rotate(-1deg);box-shadow:0 18px 40px -16px var(--c)}
+.envc svg{width:96px;height:72px;margin:0 auto 10px;display:block;animation:bob 3s ease-in-out infinite}
+.envc b{display:block;font-size:24px;font-family:var(--serif);color:var(--c)}
+.envc small{color:var(--mute)}
+.envc .done{position:absolute;top:12px;right:14px;font-size:13px;color:var(--c);opacity:0}
+.envc.read .done{opacity:1}
+.envc.locked{opacity:.4;filter:grayscale(.6)}
+.modal{position:fixed;inset:0;z-index:300;background:rgba(8,4,24,.82);backdrop-filter:blur(8px);display:grid;place-items:center;padding:16px}
+.modal[hidden],.gl[hidden]{display:none}
+.lbox{position:relative;width:min(560px,100%);max-height:92vh;display:grid;place-items:center}
+.x{position:absolute;top:-6px;right:-2px;z-index:5;width:42px;height:42px;border-radius:50%;background:var(--card);border:1px solid var(--line);font-size:22px}
+.envstage{width:260px;height:180px;position:relative;perspective:700px;animation:rise .6s both}
+.envstage .body{position:absolute;inset:40px 0 0;border-radius:12px;background:var(--c);box-shadow:0 20px 60px -10px var(--c)}
+.envstage .flap{position:absolute;left:0;right:0;top:40px;height:90px;background:color-mix(in srgb,var(--c) 75%,#000);clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:top;transition:transform .9s}
+.envstage.open .flap{transform:rotateX(180deg)}
+.envstage .heart{position:absolute;left:50%;top:104px;transform:translate(-50%,-50%);font-size:30px;color:#fff;transition:opacity .4s}
+.envstage.open .heart{opacity:0}
+.sheet{display:none;width:100%;max-height:86vh;overflow:auto;background:#fff8ec;color:#2b1f3a;border-radius:20px;padding:30px 24px 26px;border-top:8px solid var(--c);box-shadow:0 30px 80px -20px #000;font-family:var(--serif);animation:rise .7s both}
+.sheet.on{display:block}
+.sheet h3{font-size:28px;color:var(--c);filter:brightness(.7) saturate(1.3);margin-bottom:10px}
+.sheet p{font-size:18px;line-height:1.85;min-height:6em;white-space:pre-wrap;text-wrap:pretty}
+.sheet .sig{margin-top:14px;font-size:16px;color:#6b5a85}
+.sheet small{display:block;margin-top:10px;color:#9a8cb3;font-family:var(--sans)}
+/* games hub */
+.gcards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+.gcard{--c:#fff;text-align:left;border-radius:26px;padding:20px;background:linear-gradient(150deg,color-mix(in srgb,var(--c) 34%,transparent),rgba(255,255,255,.04) 70%);border:1px solid color-mix(in srgb,var(--c) 50%,transparent);transition:transform .25s,box-shadow .25s;position:relative;overflow:hidden;min-height:150px}
+.gcard:hover{transform:translateY(-5px);box-shadow:0 18px 40px -18px var(--c)}
+.gcard h3{font-family:var(--serif);font-size:22px;margin:6px 0 4px}
+.gcard p{color:var(--mute);font-size:15px}
+.gcard .tag{display:inline-block;font-size:12px;font-weight:800;background:var(--c);color:#1a0b33;border-radius:99px;padding:3px 10px}
+.gcard .gi{position:absolute;right:-6px;bottom:-14px;font-size:84px;opacity:.18;transform:rotate(-12deg);transition:.4s}
+.gcard:hover .gi{transform:rotate(8deg) scale(1.15);opacity:.3}
+/* missions */
+.prog{height:14px;border-radius:99px;background:var(--card);border:1px solid var(--line);overflow:hidden;margin:6px 0 20px}
+.prog i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--mint),var(--gold),var(--rose));transition:width .6s cubic-bezier(.2,.8,.2,1)}
+.mlist{display:grid;gap:10px;padding:0;margin:0;list-style:none}
+.mlist button{width:100%;display:flex;align-items:center;gap:14px;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px 16px;font-size:16px;transition:.25s}
+.mlist button .box{flex:none;width:28px;height:28px;border-radius:9px;border:2px solid var(--mute);display:grid;place-items:center;font-weight:800;color:transparent;transition:.25s}
+.mlist button.d{background:color-mix(in srgb,var(--mint) 14%,transparent);border-color:var(--mint)}
+.mlist button.d .box{background:var(--mint);border-color:var(--mint);color:#06281f}
+.mlist button.d span{opacity:.6;text-decoration:line-through}
+/* game layer */
+.gl{position:fixed;inset:0;z-index:150;display:flex;flex-direction:column;background:radial-gradient(900px 600px at 50% 0%,#2f1670,transparent 70%),var(--bg);animation:rise .4s both}
+.gh{display:flex;align-items:center;gap:12px;padding:12px 16px;border-bottom:1px solid var(--line)}
+.gh h2{font-family:var(--serif);font-size:20px}
+.gb{flex:1;min-height:0;overflow:auto;padding:16px;display:flex;flex-direction:column;align-items:center}
+.wrap{width:min(560px,100%);display:grid;gap:18px;justify-items:center;text-align:center}
+.card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:20px;width:100%}
+.sb{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;width:100%}
+.sp{--c:#fff;background:color-mix(in srgb,var(--c) 18%,transparent);border:1px solid color-mix(in srgb,var(--c) 60%,transparent);border-radius:16px;padding:8px 4px;text-align:center}
+.sp b{display:block;font-size:14px;color:var(--c)}.sp span{font-size:24px;font-weight:800;font-variant-numeric:tabular-nums}
+/* wheel */
+.wheelbox{position:relative;width:min(86vw,400px);aspect-ratio:1}
+.wheelbox canvas{width:100%;height:100%;filter:drop-shadow(0 0 30px rgba(255,92,157,.35))}
+.ptr{position:absolute;left:50%;top:-10px;transform:translateX(-50%);width:0;height:0;border:16px solid transparent;border-top:34px solid #fff;z-index:3;filter:drop-shadow(0 4px 6px #0008)}
+.hub{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:92px;height:92px;border-radius:50%;background:#fff;color:#2a0b45;font-weight:800;font-size:14px;line-height:1.15;box-shadow:0 0 0 6px rgba(255,255,255,.25)}
+.res{min-height:150px;display:grid;gap:12px;align-content:center;justify-items:center}
+.res .who{font-family:var(--serif);font-size:34px;font-weight:800}
+.row{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+.q{font-family:var(--serif);font-size:24px;line-height:1.4;animation:rise .5s both}
+.cd{font-family:var(--serif);font-size:92px;font-weight:800;color:var(--gold);animation:pop .9s infinite}
+@keyframes pop{0%{transform:scale(.4);opacity:0}40%{transform:scale(1.15);opacity:1}100%{transform:scale(1)}}
+.pick{display:grid;grid-template-columns:1fr 1fr;gap:10px;width:100%}
+.pbtn{--c:#fff;background:var(--c);color:#1a0b33;font-weight:800;font-size:20px;border-radius:18px;padding:18px 8px;box-shadow:0 10px 24px -10px var(--c);transition:transform .15s}
+.pbtn:active{transform:scale(.94)}
+.hint{color:var(--mute)}
+.chk{display:flex;gap:8px;align-items:center;color:var(--mute);font-size:14px}
+/* tap battle */
+.tb{position:relative;flex:1;width:100%;max-width:640px;display:flex;flex-direction:column;gap:10px;min-height:420px}
+.tbar{flex:1;height:12px;border-radius:99px;background:var(--card);overflow:hidden}
+.tbar i{display:block;height:100%;width:100%;background:linear-gradient(90deg,var(--mint),var(--gold),var(--rose));transform-origin:left}
+.tbtop{display:flex;gap:14px;align-items:center}
+.tgrid{flex:1;display:grid;grid-template-columns:1fr 1fr;gap:10px;min-height:0}
+.tq{--c:#fff;touch-action:none;user-select:none;-webkit-user-select:none;border-radius:26px;background:linear-gradient(160deg,color-mix(in srgb,var(--c) 70%,#000),color-mix(in srgb,var(--c) 25%,transparent));border:2px solid var(--c);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-weight:800}
+.tq b{font-size:22px;color:#fff;text-shadow:0 2px 8px #0008}.tq span{font-size:54px;font-variant-numeric:tabular-nums;font-family:var(--serif)}
+.tq.pop{animation:tqpop .12s}
+@keyframes tqpop{50%{transform:scale(.96)}}
+.tcenter{position:absolute;left:50%;top:55%;transform:translate(-50%,-50%);z-index:5;text-align:center;display:grid;gap:10px;justify-items:center;pointer-events:none}
+.tcenter>*{pointer-events:auto}
+.tcenter.show{background:rgba(11,7,32,.88);padding:22px 26px;border-radius:26px;border:1px solid var(--line)}
+/* hold */
+.hd{flex:1;width:100%;max-width:720px;display:flex;flex-direction:column;gap:10px;min-height:440px}
+.hbar{height:16px;border-radius:99px;background:var(--card);border:1px solid var(--line);overflow:hidden}
+.hbar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--rose),var(--gold),var(--mint))}
+.harea{flex:1;position:relative;touch-action:none;border-radius:26px;border:1px dashed var(--line);overflow:hidden;min-height:320px;background:radial-gradient(circle at 50% 50%,rgba(255,92,157,.12),transparent 60%)}
+.orb{--c:#fff;position:absolute;left:0;top:0;width:80px;height:80px;border-radius:50%;pointer-events:none;display:grid;place-items:center;font-weight:800;font-size:15px;color:#1a0b33;background:radial-gradient(circle at 35% 30%,#fff,var(--c) 70%);box-shadow:0 0 18px var(--c);opacity:.7}
+.orb.held{opacity:1;box-shadow:0 0 0 8px color-mix(in srgb,var(--c) 40%,transparent),0 0 46px 10px var(--c)}
+.hinfo{text-align:center;color:var(--mute);min-height:26px}
+/* oracle */
+.ball{width:200px;height:200px;border-radius:50%;background:radial-gradient(circle at 32% 28%,#fff9,transparent 22%),radial-gradient(circle at 50% 60%,#8a5cff,#2b1068 70%);box-shadow:0 0 60px 6px rgba(150,100,255,.6),inset 0 -20px 50px #0008;position:relative;overflow:hidden}
+.ball::after{content:"";position:absolute;inset:-30%;background:conic-gradient(from 0deg,transparent,rgba(255,200,255,.35),transparent 40%);animation:spin 6s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.ball.shake{animation:shake .5s 2}
+@keyframes shake{20%{transform:translate(-12px,4px) rotate(-6deg)}40%{transform:translate(12px,-4px) rotate(6deg)}60%{transform:translate(-8px,2px)}80%{transform:translate(8px,-2px)}}
+.seg{display:flex;background:var(--card);border-radius:16px;padding:4px;border:1px solid var(--line)}
+.seg button{background:none;padding:9px 18px;border-radius:12px;font-weight:600;color:var(--mute)}
+.seg button.on{background:var(--lilac);color:#1a0b33}
+.oracle{font-family:var(--serif);font-size:21px;min-height:92px;animation:rise .6s both}
+/* finale */
+.finale{position:fixed;inset:0;z-index:400;background:rgba(8,4,24,.9);display:grid;place-items:center;text-align:center;padding:24px;animation:rise .6s both}
+.finale[hidden]{display:none}
+.finale h2{font-family:var(--serif);font-size:clamp(32px,8vw,64px);color:var(--gold);margin-bottom:12px}
+.toast{position:fixed;left:50%;bottom:104px;transform:translate(-50%,20px);z-index:500;background:#fff;color:#2a0b45;font-weight:600;padding:12px 20px;border-radius:16px;opacity:0;transition:.4s;max-width:86vw;text-align:center;pointer-events:none}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+</style>
+</head>
+<body>
+<canvas id="bg" class="layer"></canvas>
+<canvas id="fx" class="layer"></canvas>
+
+<div class="app">
+  <div class="top">
+    <div class="brand">✦ ღამის კლუბი</div>
+    <div class="tools"><span class="clock" id="clock"></span><button class="icon" id="music" aria-label="მუსიკა">♪ მუსიკა</button><button class="icon" id="mute" aria-label="ხმა">ხმა: ჩართ.</button></div>
+  </div>
+
+  <section class="screen on" id="home">
+    <div class="hero">
+      <button class="moon" id="moon" aria-label="მთვარე"><i></i><i></i><i></i></button>
+      <h1 class="title" id="ttl">სლიფოვერის ღამე</h1>
+      <p class="sub">ოთხი გოგო, ერთი ოთახი და ერთი ღამე, რომელიც დილამდე არ დამთავრდება. ეს საიტი მხოლოდ თქვენთვისაა.</p>
+      <div class="chips">
+        <div class="chip" style="--c:var(--rose)">მარი</div>
+        <div class="chip" style="--c:var(--gold)">ელენე</div>
+        <div class="chip" style="--c:var(--mint)">ნინო</div>
+        <div class="chip" style="--c:var(--lilac)">ანი</div>
+      </div>
+      <button class="big" data-go="games">დავიწყოთ თამაშები</button>
+    </div>
+    <div class="ribbon"><div>✦ ბევრი სიცილი ✦ ბალიშების ბრძოლა ✦ პოპკორნი ✦ ღამის საიდუმლოები ✦ ცეკვა ფეხსაცმლის გარეშე ✦ ძილი აკრძალულია ✦ ბევრი სიცილი ✦ ბალიშების ბრძოლა ✦ პოპკორნი ✦ ღამის საიდუმლოები ✦ ცეკვა ფეხსაცმლის გარეშე ✦ ძილი აკრძალულია</div></div>
+    <div class="panel happy">
+      <h2 class="h" style="margin:0">ბედნიერების ღილაკი</h2>
+      <p class="hint">დააჭირე რამდენჯერაც გინდა. ყოველი დაჭერა ღამეს უფრო კაშკაშას ხდის.</p>
+      <button class="hbtn" id="hbtn">დამიჭირე!</button>
+      <div class="hmsg" id="hmsg">ბედნიერების დონე: 0</div>
+    </div>
+    <div class="stats">
+      <div class="stat"><b>6</b><small>თამაში</small></div>
+      <div class="stat"><b id="sRead">0/5</b><small>წერილი</small></div>
+      <div class="stat"><b id="sMis">0/12</b><small>მისია</small></div>
+    </div>
+  </section>
+
+  <section class="screen" id="letters">
+    <h2 class="h">წერილები</h2>
+    <p class="lead">თითოეულ თქვენგანს ცალკე კონვერტი გელოდებათ. გახსენი შენი და ნელა წაიკითხე. ოთხივეს წაკითხვის შემდეგ ერთი საერთო წერილიც გაიხსნება.</p>
+    <div class="env-grid" id="envs"></div>
+  </section>
+
+  <section class="screen" id="games">
+    <h2 class="h">თამაშები</h2>
+    <p class="lead">ყველა თამაში ერთ ეკრანზე ითამაშება, ყველას მონაწილეობით. დადეთ ტელეფონი ან ტაბლეტი შუაში და გაუშვით.</p>
+    <div class="gcards" id="gcards"></div>
+  </section>
+
+  <section class="screen" id="missions">
+    <h2 class="h">ღამის მისიები</h2>
+    <p class="lead">შეასრულეთ ყველა მისია ერთად და ღამე ოფიციალურად ლეგენდარულად ჩაითვლება.</p>
+    <div class="prog"><i id="mprog"></i></div>
+    <ul class="mlist" id="mlist"></ul>
+  </section>
+</div>
+
+<nav class="nav"><div>
+  <button data-go="home" class="on"><b>✦</b>მთავარი</button>
+  <button data-go="letters"><b>✉</b>წერილები</button>
+  <button data-go="games"><b>◆</b>თამაშები</button>
+  <button data-go="missions"><b>✓</b>მისიები</button>
+</div></nav>
+
+<div class="gl" id="gl" hidden>
+  <div class="gh"><button class="icon" id="gback">‹ უკან</button><h2 id="gt"></h2></div>
+  <div class="gb" id="gb"></div>
+</div>
+
+<div class="modal" id="lm" hidden>
+  <div class="lbox" id="lbox">
+    <button class="x" id="lx" aria-label="დახურვა">×</button>
+    <div class="envstage" id="estage"><div class="body"></div><div class="flap"></div><div class="heart">♥</div></div>
+    <div class="sheet" id="sheet"><h3 id="sh"></h3><p id="st"></p><div class="sig" id="ss"></div><small>შეეხე ტექსტს, რომ სრულად გამოჩნდეს</small></div>
+  </div>
+</div>
+
+<div class="finale" id="finale" hidden>
+  <div><h2 id="fh">ღამე წარმატებულია!</h2><p class="sub" id="fp" style="margin:0 auto 22px"></p><button class="big" id="fx2">მადლობა, ღამე!</button></div>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+const G=[{n:'მარი',c:'#ff5c9d'},{n:'ელენე',c:'#ffc857'},{n:'ნინო',c:'#4ff0c1'},{n:'ანი',c:'#b69cff'}];
+const $=(s,r=document)=>r.querySelector(s);
+const $$=(s,r=document)=>[...r.querySelectorAll(s)];
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const TAU=Math.PI*2;
+const store={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+
+/* ---------- sound ---------- */
+let AC,muted=false;
+function snd(f=600,d=.08,t='sine',v=.05){if(muted)return;try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();const o=AC.createOscillator(),g=AC.createGain();o.type=t;o.frequency.value=f;g.gain.value=v;o.connect(g);g.connect(AC.destination);o.start();g.gain.exponentialRampToValueAtTime(.0001,AC.currentTime+d);o.stop(AC.currentTime+d)}catch(e){}}
+const jingle=()=>[523,659,784,1046,1318].forEach((f,i)=>setTimeout(()=>snd(f,.22,'triangle',.07),i*110));
+$('#mute').onclick=()=>{muted=!muted;$('#mute').textContent=muted?'ხმა: გამორთ.':'ხმა: ჩართ.'};
+
+/* ---------- music ---------- */
+const song=new Audio('music.mp3');song.loop=true;song.volume=.55;let musicOn=false,musicAsked=false;
+function setMusic(on){musicOn=on;$('#music').textContent=on?'♪ მუსიკა: ჩართ.':'♪ მუსიკა: გამორთ.';if(on){const p=song.play();if(p&&p.catch)p.catch(()=>{musicOn=false;$('#music').textContent='♪ მუსიკა: გამორთ.'})}else song.pause()}
+$('#music').onclick=e=>{e.stopPropagation();musicAsked=true;setMusic(!musicOn)};
+document.addEventListener('pointerdown',e=>{if(!musicAsked&&!e.target.closest('#music')){musicAsked=true;setMusic(true)}},true);
+$('#music').textContent='♪ მუსიკა: გამორთ.';
+
+/* ---------- background + particles ---------- */
+const bg=$('#bg'),bx=bg.getContext('2d'),fx=$('#fx'),fc=fx.getContext('2d');
+let W=0,H=0,stars=[],shoots=[],parts=[];
+function resize(){const d=Math.min(devicePixelRatio||1,2);W=innerWidth;H=innerHeight;[bg,fx].forEach(c=>{c.width=W*d;c.height=H*d});bx.setTransform(d,0,0,d,0,0);fc.setTransform(d,0,0,d,0,0);stars=Array.from({length:Math.floor(W*H/5500)},()=>({x:Math.random()*W,y:Math.random()*H,r:Math.random()*1.5+.3,p:Math.random()*TAU,s:Math.random()*2+.5}))}
+addEventListener('resize',resize);resize();
+function burst(x,y,n=40,colors=G.map(g=>g.c).concat('#fff'),o={}){for(let i=0;i<n;i++){const a=Math.random()*TAU,s=(o.speed||6)*(.3+Math.random());parts.push({x,y,vx:Math.cos(a)*s,vy:Math.sin(a)*s-(o.up||3),g:o.g??.18,l:0,m:60+Math.random()*50,c:pick(colors),z:6+Math.random()*10,r:Math.random()*TAU,vr:(Math.random()-.5)*.3,k:pick(o.shapes||['r','s','h'])})}}
+function confetti(){for(let i=0;i<6;i++)setTimeout(()=>burst(Math.random()*W,H*.25+Math.random()*H*.3,50,undefined,{speed:9,up:5}),i*220);jingle()}
+function frame(t){
+  bx.clearRect(0,0,W,H);
+  for(const s of stars){const a=.35+.65*Math.abs(Math.sin(t/1000*s.s+s.p));bx.globalAlpha=a;bx.fillStyle='#fff';bx.beginPath();bx.arc(s.x,s.y,s.r,0,TAU);bx.fill()}
+  bx.globalAlpha=1;
+  if(Math.random()<.008)shoots.push({x:Math.random()*W,y:Math.random()*H*.5,vx:-9-Math.random()*5,vy:4+Math.random()*3,l:0});
+  shoots=shoots.filter(s=>s.l<50);
+  for(const s of shoots){s.x+=s.vx;s.y+=s.vy;s.l++;const g=bx.createLinearGradient(s.x,s.y,s.x-s.vx*5,s.y-s.vy*5);g.addColorStop(0,'rgba(255,255,255,.95)');g.addColorStop(1,'rgba(255,255,255,0)');bx.strokeStyle=g;bx.lineWidth=2;bx.beginPath();bx.moveTo(s.x,s.y);bx.lineTo(s.x-s.vx*5,s.y-s.vy*5);bx.stroke()}
+  fc.clearRect(0,0,W,H);
+  parts=parts.filter(p=>p.l<p.m);
+  for(const p of parts){p.l++;p.x+=p.vx;p.y+=p.vy;p.vy+=p.g;p.vx*=.99;p.r+=p.vr;fc.globalAlpha=Math.max(0,1-p.l/p.m);fc.fillStyle=p.c;fc.save();fc.translate(p.x,p.y);fc.rotate(p.r);
+    if(p.k==='r')fc.fillRect(-p.z/2,-p.z/4,p.z,p.z/2);else{fc.font=p.z*1.6+'px sans-serif';fc.textAlign='center';fc.textBaseline='middle';fc.fillText(p.k==='s'?'✦':'♥',0,0)}
+    fc.restore()}
+  fc.globalAlpha=1;requestAnimationFrame(frame)}
+requestAnimationFrame(frame);
+document.addEventListener('pointerdown',e=>burst(e.clientX,e.clientY,5,undefined,{speed:3,up:1,g:.05,shapes:['s','h']}),true);
+
+/* ---------- helpers ---------- */
+let tt;function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),3200)}
+function clock(){const d=new Date();$('#clock').textContent=d.toLocaleTimeString('ka-GE',{hour:'2-digit',minute:'2-digit'})}
+clock();setInterval(clock,20000);
+const sb=sc=>`<div class="sb">${G.map((g,i)=>`<div class="sp" style="--c:${g.c}"><b>${g.n}</b><span>${sc[i]}</span></div>`).join('')}</div>`;
+
+/* ---------- router ---------- */
+const ROUTES=['home','letters','games','missions'];
+function go(id){if(!ROUTES.includes(id))id='home';$$('.screen').forEach(s=>s.classList.toggle('on',s.id===id));$$('.nav button').forEach(b=>b.classList.toggle('on',b.dataset.go===id));if(location.hash!=='#'+id)history.replaceState(null,'','#'+id);scrollTo(0,0);snd(520,.06,'triangle')}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b)go(b.dataset.go)});
+addEventListener('hashchange',()=>go(location.hash.slice(1)));
+
+/* ---------- home ---------- */
+$('#ttl').innerHTML=[...'სლიფოვერის ღამე'].map((c,i)=>c===' '?' ':`<span style="animation-delay:${i*.12}s">${c}</span>`).join('');
+let hap=0;const HM=['შენ ამ ღამის მთავარი ვარსკვლავი ხარ','ვიღაც ახლა ხმამაღლა იცინის','პოპკორნი უკვე გზაშია','მთვარე თქვენზე ღიმილით გიყურებთ','ბალიშების ბრძოლა ახლოვდება','ეს ღამე ისტორიაში შევა','ყველაზე კარგი რამ ახლა ხდება','სიცილი ყველაფერს ამარტივებს','მეგობრობა ყველაზე დიდი ჯადოქრობაა'];
+$('#hbtn').onclick=e=>{hap++;const r=e.currentTarget.getBoundingClientRect();burst(r.left+r.width/2,r.top+r.height/2,26,['#ff5c9d','#ffc857','#fff'],{shapes:['h'],speed:7,up:4,g:.1});snd(300+(hap%12)*60,.1,'triangle',.06);$('#hmsg').textContent=hap%5===0?HM[(hap/5-1)%HM.length|0]:`ბედნიერების დონე: ${hap}`;if(hap%25===0)confetti()};
+let mc=0;$('#moon').onclick=e=>{mc++;snd(220+mc*80,.1);if(mc>=5){mc=0;confetti();toast('ფარული ვარსკვლავი ნაპოვნია! ეს ღამე ოფიციალურად ჯადოსნურია.')}else toast(`მთვარე რაღაცას გიმალავთ... კიდევ ${5-mc}`)};
+
+/* ---------- letters ---------- */
+const LET={
+ 'მარი':{t:`მარი, დღეს ღამით ამ ოთახში ყველაზე თბილი სინათლე შენგან მოდის. შენ გაქვს ისეთი გული, რომელსაც ადამიანები მაშინვე ამჩნევენ და დიდხანს ახსოვთ.\n\nდღეს არაფერზე იფიქრო. მხოლოდ იცინე, იხალისე და ბალიშებით ისე იბრძოლე, თითქოს ბალიშების მსოფლიო ჩემპიონატის ფინალია. შენ გვერდით ისეთი გოგოები გყავს, ვისთანაც ყოველი წუთი ამბავად იქცევა, და ეს ღამე სწორედ თქვენია.\n\nტკბილ, ხმაურიან, სიცილით სავსე ღამეს გისურვებ და ხვალ დილით კიდევ უფრო დიდ ღიმილს, ვიდრე დღეს გაქვს.`},
+ 'ელენე':{t:`ელენე, შენ ის ადამიანი ხარ, ვისთანაც ყველაფერი უფრო სახალისო ხდება. შენი ენერგია გადამდებია: შენ შემოდიხარ და ოთახი მაშინვე ცოცხლდება.\n\nმადლობა, რომ ასეთი მეგობარი ხარ. დღევანდელი ღამის ჩვენი მისიაა, რომ შენ გულიანად იცინო და ყველაფერი ცოტა ხნით დაივიწყო. დაიკავე ყველაზე რბილი ბალიში, აიღე პოპკორნი და გაიმარჯვე ყველა თამაშში. ან თუ ვერ გაიმარჯვებ, ჩვენთვის მაინც საუკეთესო დარჩები.\n\nძალიან გვიან დაიძინე და ძალიან მხიარულად გაიღვიძე.`},
+ 'ნინო':{t:`ნინო, შენ გაქვს იშვიათი ნიჭი: გვერდით ყოფნით ადამიანს განწყობას უკეთებ. შენი ღიმილი და შენი ხუმრობები ხშირად სწორედ ის მიზეზია, რომ დღე კარგად მთავრდება.\n\nდღეს ღამით შენი ჯერია, რომ იბრწყინო. ბევრი სიცილი, ბევრი საჭმელი და ძალიან ცოტა ძილი, ასეთია დღევანდელი გეგმა. გახსოვდეს, რომ შენნაირი მეგობარი ბედნიერებაა, რომელსაც ყველა ვერ პოულობს.\n\nიყავი ისეთივე თბილი და სახალისო, როგორიც ყოველთვის ხარ, ეს ღამე ამით უკეთესი გახდება.`},
+ 'ანი':{t:`ანი, შენ ამ ღამის უმცროსი ვარსკვლავი ხარ, მაგრამ ხშირად სწორედ შენ ანათებ ყველაზე ხმამაღლა. მარის და ხარ და ეს უკვე ბევრ რამეს ამბობს: ძალიან კარგი გული გაქვს.\n\nთუ დიდები სულ გეუბნებიან „შენ პატარა ხარ“, დღეს შენ გაქვს უფლება, ბალიშით დაამარცხო ისინი. შენც იმდენივე ადგილი გაქვს თამაშებში, იმდენივე ხმა და იმდენივე გამარჯვება.\n\nღამის მთავარი წესი ასეთია: ვინც ბოლოს დაიძინებს, ის იქნება ღამის დედოფალი. ასე რომ, ჩაიცინე, ითამაშე და ბოლომდე გაძელი.`}
+};
+const GROUP=`ოთხივეს: მარი, ელენე, ნინო, ანი.\n\nამ ღამეს ოთხი განსხვავებული ვარსკვლავი ერთ ოთახში იკრიბება და ეს თავისთავად საუკეთესო სიუჟეტია. იცინეთ ხმამაღლა, ითამაშეთ ბოროტად, ჭამეთ ბევრი და ჰკითხეთ ერთმანეთს ის, რისი კითხვაც დღისით ვერ მოასწარით.\n\nხვალ დილით, როცა დაღლილები იქნებით და ძალიან ბედნიერები, გაიხსენეთ, რომ სწორედ ასეთი ღამეებისგან შედგება ყველაზე ტკბილი მოგონებები.\n\nგისურვებთ უსაზღვრო სიცილს, ბევრ ბალიშს და ძალიან გვიან ძილს. ღამე მშვიდობისა, ვარსკვლავებო!`;
+const SIG='— შენი მეგობარი, რომელიც დღეს შენთვის ღამეს ალამაზებს ♥';
+let readSet=new Set(store.get('read',[]));
+function envSvg(c){return `<svg viewBox="0 0 96 72"><rect x="2" y="12" width="92" height="58" rx="8" fill="${c}"/><path d="M2 14 48 46 94 14" fill="none" stroke="#0004" stroke-width="3"/><path d="M2 14 48 46 94 14 94 12 2 12z" fill="#0003"/><circle cx="48" cy="46" r="9" fill="#fff"/><text x="48" y="51" font-size="12" text-anchor="middle" fill="${c}">♥</text></svg>`}
+function renderEnvs(){const all=readSet.size>=4;const list=G.map(g=>({k:g.n,c:g.c,sub:'გასახსნელად შეეხე'})).concat({k:'ოთხივეს',c:'#ffffff',sub:all?'საერთო წერილი':'გაიხსნება, როცა ოთხივე წაიკითხავს',lock:!all});
+ $('#envs').innerHTML=list.map(l=>`<button class="envc ${readSet.has(l.k)?'read':''} ${l.lock?'locked':''}" style="--c:${l.c}" data-k="${l.k}">${envSvg(l.c)}<span class="done">წაკითხულია ✓</span><b>${l.k}</b><small>${l.sub}</small></button>`).join('');
+ $('#sRead').textContent=`${Math.min(readSet.size,5)}/5`}
+renderEnvs();
+let typer,curKey;
+$('#envs').onclick=e=>{const b=e.target.closest('.envc');if(!b)return;const k=b.dataset.k;if(k==='ოთხივეს'&&readSet.size<4){toast('ჯერ ოთხივე წერილი უნდა წაიკითხოთ');return}openLetter(k,b.style.getPropertyValue('--c'))};
+function openLetter(k,c){curKey=k;const box=$('#lbox');box.style.setProperty('--c',c);$('#lm').hidden=false;const es=$('#estage'),sh=$('#sheet');es.style.setProperty('--c',c);sh.classList.remove('on');es.style.display='';es.classList.remove('open');$('#sh').textContent=k==='ოთხივეს'?'ჩვენი ოთხი ვარსკვლავისთვის':k;$('#ss').textContent='';$('#st').textContent='';snd(440,.1,'triangle');
+ setTimeout(()=>{es.classList.add('open');snd(660,.15,'triangle')},500);
+ setTimeout(()=>{es.style.display='none';sh.classList.add('on');const txt=k==='ოთხივეს'?GROUP:LET[k].t;let i=0;clearInterval(typer);typer=setInterval(()=>{i+=2;$('#st').textContent=txt.slice(0,i);if(i%24===0)snd(900+Math.random()*300,.02,'sine',.015);if(i>=txt.length)finishLetter(txt)},22);sh._txt=txt},1700)}
+function finishLetter(txt){clearInterval(typer);$('#st').textContent=txt;$('#ss').textContent=SIG;if(!readSet.has(curKey)){readSet.add(curKey);store.set('read',[...readSet]);renderEnvs();const c=$('#lbox').style.getPropertyValue('--c');burst(W/2,H/2,50,[c,'#fff'],{shapes:['h','s'],speed:8});if(readSet.size===4)setTimeout(()=>toast('ოთხივე წაკითხულია! გაიხსნა საერთო წერილი.'),600)}}
+$('#st').onclick=()=>{if($('#sheet')._txt)finishLetter($('#sheet')._txt)};
+function closeLetter(){clearInterval(typer);$('#lm').hidden=true}
+$('#lx').onclick=closeLetter;$('#lm').onclick=e=>{if(e.target.id==='lm')closeLetter()};
+
+/* ---------- game data ---------- */
+const TRUTHS=['რომელია ყველაზე სასაცილო რამ, რაც ოდესმე დაგმართნია?','რომელი სიმღერა გიყვარს, მაგრამ ხმამაღლა ვერ ამბობ?','რა არის შენი ყველაზე უცნაური ჩვევა?','თუ ერთი დღით უხილავი გახდები, რას გააკეთებ?','რომელი მულტფილმის გმირი ხარ და რატომ?','რომელი საჭმელი არასდროს მოგბეზრდება?','რა გეშინია ისეთი, რაზეც სხვები იცინიან?','რომელია ყველაზე საუკეთესო მოგონება ჩვენთან ერთად?','რომელი სუპერძალა გინდოდა გქონდეს?','რა ხუმრობა გაგაცინებს ყოველთვის?','რომელ ქვეყანაში წახვიდოდი ახლავე და ვისთან ერთად?','რა ნივთს წაიღებდი უდაბურ კუნძულზე?','რომელი ტყუილი გითქვამს ბავშვობაში ყველაზე დიდხანს?','თუ ერთ დღეს სხვა ადამიანად გადაიქცევი, ვინ იქნება?','რა არის ის, რასაც ჩვენ არ ვიცით შენზე და გვაცინებს?','რა სურვილს ჩაიფიქრებდი ახლა, ვარსკვლავს რომ დაენახა?'];
+const DARES=['10 წამში აჩვენე შენი ყველაზე სასაცილო ცეკვა.','ილაპარაკე 1 წუთი რობოტის ხმით.','მიბაძე ერთ-ერთ გოგოს ისე, რომ დანარჩენებმა გამოიცნონ ვინ არის.','უთხარი მარცხნივ მჯდომს ყველაზე დიდი კომპლიმენტი, რაც შეგიძლია.','ბალიშს მიეცი ინტერვიუ, თითქოს ცნობილი ვარსკვლავია.','იმღერე ნებისმიერი სიმღერა ისე, თითქოს ძალიან გძინავს.','გააკეთე 5 ცუდი ხუმრობა ზედიზედ, სანამ ვინმე გაიცინებს.','გაიმეორე სწრაფად სამჯერ: „შავი შაშვი შეშფოთდა შუაღამეს“.','მიეცი თავს ახალი სახელი. ღამის ბოლომდე ყველამ ასე უნდა მოგმართოს.','გამოსახე ცხოველი, სანამ დანარჩენები გამოიცნობენ.','გააკეთე ყველაზე სერიოზული სახე და 20 წამი შეინარჩუნე, სანამ სხვები გაცინებენ.','გადაიღეთ ჯგუფური სელფი ყველაზე სასაცილო სახეებით.','იმხიარულე ისე, თითქოს ახალი ამბების წამყვანი ხარ და ამინდს ამბობ.','ილაპარაკე 30 წამი მხოლოდ კითხვებით.','დაასახელე 5 რამ, რაც მოგწონს ყველა გოგოში ამ ოთახიდან.'];
+const LQ=['ვინ დაიძინებს პირველი?','ვინ დარჩება ბოლომდე ფხიზლად?','ვინ იცინის ყველაზე ხმამაღლა?','ვინ ტოვებს ნივთებს ყველგან?','ვინ გახდება ცნობილი?','ვინ გადაიღებს ყველაზე ლამაზ ფოტოს?','ვინ შეჭამს ყველაზე მეტს ამ ღამეს?','ვინ ამბობს ყველაზე სასაცილო ხუმრობებს?','ვინ მოიგებს ბალიშების ბრძოლას?','ვინ გადარჩება პირველი ზომბების აპოკალიფსში?','ვინ ლაპარაკობს ძილში?','ვინ მოაწყობს საუკეთესო დაბადების დღეს ყველასთვის?','ვინ ტირის ყველაზე ადვილად სასაცილო ფილმზე?','ვინ გახდება საუკეთესო ჯადოქარი?','ვინ დაიგვიანებს საკუთარ დაბადების დღეზე?'];
+const WORDS=['ზარმაცი პანდა','ბალიშების ბრძოლა','მოცეკვავე პინგვინი','სუპერგმირი, რომელსაც ცივა','ჯადოქარი, რომელმაც შელოცვა დაივიწყა','ვარსკვლავი სცენაზე','სპაგეტის ჭამა ხელების გარეშე','ბაყაყი, რომელიც მეფედ იქცა','ძალიან დაღლილი მზარეული','ფოტოგრაფი, რომელიც კადრს ვერ იჭერს','ძაღლი, რომელიც ბურთს ეძებს','ცეკვა წვიმაში','კოსმონავტი','დინოზავრი ნაყინის მაღაზიაში','მეზღვაური ქარიშხალში','კატა, რომელიც ტოვებს ოთახს','ბებია ტიკტოკზე','ფუტკარი','ხვრინვა','ტელეფონზე ცუდი კავშირი','ექიმი ცხვირდენილი','გაბრაზებული ინდაური','მოჩვენება, რომელსაც ეშინია','ვარსკვლავის დაჭერა'];
+const FORT=['დღეს ღამით შენ მიიღებ ყველაზე ხმამაღალ სიცილს და ძილი 3 საათამდე გადაიდება.','ვარსკვლავები ამბობენ: შენ იპოვი ყველაზე გემრიელ ნაჭერს.','ბალიშით დარტყმა შენკენ მოდის. მოემზადე.','ხვალ დილით შენ პირველი გაიღვიძებ... ან საერთოდ არავინ.','ახლო მომავალში შენ მოიგებ ერთ-ერთ თამაშს. შესაძლოა დღესვე.','დღეს შენ სიცილით ძალიან გაგტკივა მუცელი და ეს საუკეთესო ტკივილია.','ჩვენ ვხედავთ ხორბლის მინდორს და შენს გვერდით უამრავ პოპკორნს.','შენი გამოცნობა სწორი იქნება სამიდან ორ შემთხვევაში. მესამეზე გაგიმართლებს.','ღამის ბოლოს შენ ერთ-ერთ გოგოს დაუბრუნებ ბალიშს და ისიც მოგიბრუნებს.','მომავალში ჩანს: შენი სასაცილო სახე ჯგუფურ ფოტოზე ყველაზე საუკეთესო გამოვა.','ვარსკვლავები გეუბნებიან: დღეს ყველა წესი გაუქმებულია, გარდა სიცილისა.','მოვა ჩუმი წუთი, სადაც ყველა იფიქრებს, რომ ახლა კარგია სწორედ ეს ღამე.'];
+const COMP=['{n}, შენი ღიმილი ამ ოთახში ყველაზე ლამაზი განათებაა.','{n}, შენთან ერთად ყველაფერი უფრო მხიარულია.','{n}, შენ გაქვს ისეთი გული, რომელიც ბევრს აკლია.','{n}, შენი სიცილი გადამდებია და ამიტომ გვიყვარს.','{n}, შენ ისეთი მეგობარი ხარ, რომელიც სახლივით თბილია.','{n}, ვინც შენ გიცნობს, იმას გაუმართლა.','{n}, შენ ბევრად უფრო განსაკუთრებული ხარ, ვიდრე გგონია.','{n}, შენს გვერდით ღამეც კი უფრო კაშკაშაა.','{n}, ამ ღამეს შენ გარეშე ვერ წარმოვიდგენთ.'];
+const MIS=['გადაიღეთ ჯგუფური სელფი, ოთხივე სასაცილო სახით','ააგეთ ბალიშებისა და საბნების ციხე-სიმაგრე','ერთად იცეკვეთ ერთი მთლიანი სიმღერა','თითოეულმა თითოეულს უთხრას ლამაზი სიტყვა','მოამზადეთ ღამის სპეციალური საჭმელი ან სასმელი','ითამაშეთ ბალიშების ბრძოლა 60 წამით','გადაიღეთ 15 წამიანი მოკლემეტრაჟიანი ფილმი','შეარჩიეთ თქვენი ოთხეულის სახელი და ლოზუნგი','ითამაშეთ: ვინ დიდხანს გაუძლებს სიცილის გარეშე','გაიხსენეთ ყველაზე სასაცილო მოგონება ერთად','თითოეულმა ჩაიფიქროს სურვილი ვარსკვლავისთვის და ყველამ ერთად ჩუმად დაუკვეროთ','ერთმანეთს გააცანით თქვენი საყვარელი სიმღერები და გამოიცანით ვისია რომელი'];
+
+/* ---------- games hub ---------- */
+const GAMES=[
+ {id:'wheel',t:'ბედის ბორბალი',d:'დაატრიალეთ და ბორბალი აირჩევს, ვის ჯერია: ჭეშმარიტება თუ გაბედულება.',c:'#ff5c9d',tag:'რიგრიგობით',i:'◎'},
+ {id:'likely',t:'ვინ არის ყველაზე...',d:'სამი, ორი, ერთი და ყველა ერთდროულად მიუთითებს. ვის მიუთითებენ ყველაზე მეტჯერ?',c:'#ffc857',tag:'ოთხივე ერთად',i:'☝'},
+ {id:'tap',t:'ვარსკვლავების ომი',d:'ოთხი ზონა, 10 წამი. ვინ დააჭერს უფრო სწრაფად თითს? ანის პატარა ბონუსიც აქვს.',c:'#4ff0c1',tag:'ოთხივე ერთად',i:'✦'},
+ {id:'hold',t:'ერთად ვიჭერთ',d:'წრეები ცურავენ ეკრანზე და თითები უნდა გაჰყვეს. ერთმა თუ გაუშვა, პროგრესი იკლებს.',c:'#b69cff',tag:'გუნდური',i:'♥'},
+ {id:'char',t:'მიმიკა',d:'გამოსახე სიტყვა სიტყვების გარეშე. დანარჩენებმა გამოიცნონ 45 წამში.',c:'#ff8a5c',tag:'რიგრიგობით',i:'☺'},
+ {id:'oracle',t:'ჯადოსნური ბურთი',d:'გაიგე შენი ღამის ბედისწერა ან მიიღე ზუსტად შენთვის შექმნილი კომპლიმენტი.',c:'#8ab4ff',tag:'ყველასთვის',i:'☽'}
+];
+$('#gcards').innerHTML=GAMES.map(g=>`<button class="gcard" style="--c:${g.c}" data-g="${g.id}"><span class="tag">${g.tag}</span><h3>${g.t}</h3><p>${g.d}</p><span class="gi">${g.i}</span></button>`).join('');
+$('#gcards').onclick=e=>{const b=e.target.closest('.gcard');if(b)openGame(b.dataset.g)};
+let cleanup=null;
+const IMPL={wheel,likely,tap,hold,char:charades,oracle};
+function openGame(id){const g=GAMES.find(x=>x.id===id);$('#gt').textContent=g.t;const gb=$('#gb');gb.innerHTML='';$('#gl').hidden=false;document.body.style.overflow='hidden';snd(700,.1,'triangle');cleanup=IMPL[id](gb)||null}
+function closeGame(){if(cleanup)cleanup();cleanup=null;$('#gl').hidden=true;$('#gb').innerHTML='';document.body.style.overflow=''}
+$('#gback').onclick=closeGame;
+
+/* ----- wheel ----- */
+function wheel(root){
+ root.innerHTML=`<div class="wrap"><div class="wheelbox"><div class="ptr"></div><canvas id="wc" width="720" height="720"></canvas><button class="hub" id="spin">დატრიალე!</button></div><div class="card res" id="wres"><p class="hint">დააჭირე ცენტრს და ბორბალმა აირჩიოს მოთამაშე</p></div></div>`;
+ const cv=$('#wc',root),cx=cv.getContext('2d'),N=8,SEG=TAU/N;let a=0,busy=false,raf,tl=[...TRUTHS],dl=[...DARES];
+ function draw(){cx.clearRect(0,0,720,720);cx.save();cx.translate(360,360);for(let i=0;i<N;i++){const g=G[i%4];cx.beginPath();cx.moveTo(0,0);cx.arc(0,0,350,a+i*SEG,a+(i+1)*SEG);cx.closePath();cx.fillStyle=g.c;cx.globalAlpha=i%2?.82:1;cx.fill();cx.globalAlpha=1;cx.strokeStyle='#fff';cx.lineWidth=4;cx.stroke();
+   cx.save();cx.rotate(a+(i+.5)*SEG);cx.fillStyle='#1a0b33';cx.font="800 46px 'Noto Sans Georgian',sans-serif";cx.textAlign='right';cx.textBaseline='middle';cx.fillText(g.n,320,0);cx.restore()}
+  cx.beginPath();cx.arc(0,0,350,0,TAU);cx.lineWidth=14;cx.strokeStyle='#fff';cx.stroke();cx.restore()}
+ draw();
+ $('#spin',root).onclick=()=>{if(busy)return;busy=true;$('#wres',root).innerHTML='<p class="hint">ბორბალი ტრიალებს...</p>';const total=TAU*(5+Math.random()*3)+Math.random()*TAU,a0=a,t0=performance.now(),dur=4600;let last=-1,seg=0;
+  const step=now=>{const t=Math.min(1,(now-t0)/dur),e=1-Math.pow(1-t,3.2);a=a0+total*e;draw();seg=Math.floor((((-Math.PI/2-a)%TAU)+TAU)%TAU/SEG);if(seg!==last){last=seg;snd(260+seg*50,.04,'square',.03)}if(t<1)raf=requestAnimationFrame(step);else{busy=false;land(seg)}};raf=requestAnimationFrame(step)};
+ function land(seg){const g=G[seg%4];burst(W/2,H*.4,60,[g.c,'#fff'],{speed:8});jingle();
+  $('#wres',root).innerHTML=`<div class="who" style="color:${g.c}">${g.n}, შენი ჯერია!</div><div class="row"><button class="big" id="bt">ჭეშმარიტება</button><button class="big" id="bd" style="background:linear-gradient(135deg,var(--lilac),#6ea8ff);box-shadow:0 12px 34px -10px var(--lilac)">გაბედულება</button></div>`;
+  const show=(txt,kind)=>{$('#wres',root).innerHTML=`<div class="who" style="color:${g.c}">${g.n}</div><div class="q">${kind}: ${txt}</div><p class="hint">დააჭირე ცენტრს და ისევ დაატრიალე</p>`;snd(700,.15,'triangle')};
+  $('#bt',root).onclick=()=>{if(!tl.length)tl=[...TRUTHS];show(tl.splice(Math.floor(Math.random()*tl.length),1)[0],'ჭეშმარიტება')};
+  $('#bd',root).onclick=()=>{if(!dl.length)dl=[...DARES];show(dl.splice(Math.floor(Math.random()*dl.length),1)[0],'გაბედულება')}}
+ return()=>cancelAnimationFrame(raf)}
+
+/* ----- most likely ----- */
+function likely(root){
+ const qs=shuffle(LQ).slice(0,8),sc=[0,0,0,0];let i=0,iv;
+ function render(){if(i>=qs.length)return fin();root.innerHTML=`<div class="wrap">${sb(sc)}<p class="hint">კითხვა ${i+1} / ${qs.length}</p><div class="card q">${qs[i]}</div><div id="ma" style="width:100%;display:grid;gap:12px;justify-items:center"><button class="big" id="mgo">3-2-1, მიუთითეთ!</button></div></div>`;$('#mgo',root).onclick=count}
+ function count(){let n=3;const ma=$('#ma',root);ma.innerHTML='<div class="cd" id="cdn">3</div>';snd(500,.12);iv=setInterval(()=>{n--;if(n>0){$('#cdn',root).textContent=n;snd(500+(3-n)*120,.12)}else{clearInterval(iv);snd(1000,.3,'triangle');ma.innerHTML=`<p class="hint">ახლა ერთდროულად მიუთითეთ ერთმანეთზე! ვის მიუთითა უმრავლესობამ?</p><div class="pick">${G.map((g,k)=>`<button class="pbtn" style="--c:${g.c}" data-k="${k}">${g.n}</button>`).join('')}</div><button class="ghost" id="mn">ყველა სხვადასხვას მიუთითებდა</button>`;
+   ma.onclick=e=>{const b=e.target.closest('.pbtn');if(b){const k=+b.dataset.k;sc[k]++;burst(e.clientX,e.clientY,40,[G[k].c,'#fff'],{speed:7});jingle();i++;setTimeout(render,700)}else if(e.target.id==='mn'){i++;render()}}}},900)}
+ function fin(){const m=Math.max(...sc),w=G.filter((g,k)=>sc[k]===m);confetti();root.innerHTML=`<div class="wrap">${sb(sc)}<div class="card res"><div class="who" style="color:${w[0].c}">${w.map(x=>x.n).join(' და ')}</div><p class="q">${w.length>1?'თქვენ ამ ღამის ყველაზე გამორჩეული ქალბატონები ხართ!':'ღამის ყველაზე გამორჩეული ქალბატონი!'}</p></div><button class="big" id="again">თავიდან</button></div>`;$('#again',root).onclick=()=>likely(root)}
+ render();return()=>clearInterval(iv)}
+
+/* ----- tap battle ----- */
+function tap(root){
+ root.innerHTML=`<div class="tb"><div class="tbtop"><label class="chk"><input type="checkbox" id="bon" checked> ანის ბონუსი ×1.3</label><div class="tbar"><i id="tbi"></i></div></div><div class="tgrid" id="tg"></div><div class="tcenter show" id="tc"><p class="hint">ოთხივე თითს თქვენს ფერს დააჭერთ.<br>მაქსიმალურად სწრაფად!</p><button class="big" id="tgo">დაიწყეთ!</button></div></div>`;
+ const cnt=[0,0,0,0];let on=false,raf,tm;const qs=[];
+ G.forEach((g,i)=>{const q=document.createElement('div');q.className='tq';q.style.setProperty('--c',g.c);q.innerHTML=`<b>${g.n}</b><span>0</span>`;q.addEventListener('pointerdown',e=>{if(!on)return;e.preventDefault();cnt[i]++;q.lastChild.textContent=cnt[i];burst(e.clientX,e.clientY,6,[g.c,'#fff'],{speed:5,up:2,g:.1,shapes:['s']});snd(380+Math.random()*420,.04,'triangle',.04);q.classList.remove('pop');void q.offsetWidth;q.classList.add('pop')});$('#tg',root).append(q);qs.push(q)});
+ const tc=$('#tc',root);
+ function start(){cnt.fill(0);qs.forEach(q=>q.lastChild.textContent=0);let n=3;tc.innerHTML=`<div class="cd" id="cdn">3</div>`;snd(500,.12);const iv=setInterval(()=>{n--;if(n>0){$('#cdn',root).textContent=n;snd(600,.12)}else{clearInterval(iv);tc.classList.remove('show');tc.innerHTML='';snd(1100,.3,'triangle');on=true;const t0=performance.now(),D=10000;const st=now=>{const t=(now-t0)/D;$('#tbi',root).style.transform=`scaleX(${Math.max(0,1-t)})`;if(t<1&&on)raf=requestAnimationFrame(st);else end()};raf=requestAnimationFrame(st)}},900)}
+ function end(){on=false;const bon=$('#bon',root).checked;const sc=cnt.map((c,i)=>i===3&&bon?Math.round(c*1.3):c);const m=Math.max(...sc),w=G.filter((g,i)=>sc[i]===m);confetti();tc.classList.add('show');tc.innerHTML=`<div class="who" style="font-family:var(--serif);font-size:30px;font-weight:800;color:${w[0].c}">${w.map(x=>x.n).join(' და ')}</div><p class="hint">${m} ქულა${bon?' (ბონუსის ჩათვლით)':''}</p><button class="big" id="tgo">კიდევ ერთხელ</button>`;$('#tgo',root).onclick=start}
+ $('#tgo',root).onclick=start;
+ return()=>{on=false;cancelAnimationFrame(raf)}}
+
+/* ----- hold together ----- */
+function hold(root){
+ root.innerHTML=`<div class="hd"><div class="hbar"><i id="hp"></i></div><div class="hinfo" id="hi">ოთხივემ ერთდროულად დაადეთ თითი თქვენს წრეს და გაჰყევით მას. ეს ტელეფონზე ან ტაბლეტზე მუშაობს.</div><div class="harea" id="ha"></div><button class="big" id="hs" style="align-self:center">დავიწყოთ</button></div>`;
+ const area=$('#ha',root),hp=$('#hp',root),hi=$('#hi',root),ptrs=new Map();let run=false,prog=0,t=0,tot=0,last=performance.now(),raf;
+ const orbs=G.map((g,i)=>{const d=document.createElement('div');d.className='orb';d.style.setProperty('--c',g.c);d.textContent=g.n;area.append(d);return{d,fx:.55+i*.19,fy:.7+i*.14,ph:i*1.7,ax:.3+.05*i,ay:.28+.04*((i+2)%4),x:0,y:0}});
+ const set=e=>ptrs.set(e.pointerId,[e.clientX,e.clientY]),del=e=>ptrs.delete(e.pointerId);
+ area.addEventListener('pointerdown',e=>{e.preventDefault();set(e)});area.addEventListener('pointermove',e=>{if(ptrs.has(e.pointerId))set(e)});['pointerup','pointercancel','pointerleave'].forEach(n=>area.addEventListener(n,del));
+ function win(){run=false;confetti();hi.innerHTML=`<b style="color:var(--gold);font-size:20px">შეძელით! ${Math.round(tot)} წამში ოთხივე ერთად.</b>`;$('#hs',root).hidden=false;$('#hs',root).textContent='თავიდან'}
+ $('#hs',root).onclick=()=>{prog=0;tot=0;run=true;$('#hs',root).hidden=true;hi.textContent='ახლა! ყველა თითი წრეებზე და არ გაუშვათ!';snd(800,.2,'triangle')};
+ function loop(now){raf=requestAnimationFrame(loop);const dt=Math.min(.05,(now-last)/1000);last=now;const r=area.getBoundingClientRect();t+=dt*(run?.7+prog*1.1:.35);let all=true;
+  orbs.forEach(o=>{const x=r.width/2+Math.cos(t*o.fx+o.ph)*r.width*o.ax,y=r.height/2+Math.sin(t*o.fy+o.ph*1.3)*r.height*o.ay;o.x=x+r.left;o.y=y+r.top;o.d.style.transform=`translate(${x-40}px,${y-40}px)`;let h=false;ptrs.forEach(p=>{if(Math.hypot(p[0]-o.x,p[1]-o.y)<62)h=true});o.d.classList.toggle('held',h);if(!h)all=false});
+  if(run){tot+=dt;if(all){prog+=dt/12;if(Math.random()<.3)burst(r.left+r.width/2,r.top+r.height/2,1,['#ff5c9d','#ffc857','#4ff0c1','#b69cff'],{speed:4,up:1,shapes:['h']})}else prog=Math.max(0,prog-dt/25);hp.style.width=Math.min(100,prog*100)+'%';if(prog>=1)win()}}
+ raf=requestAnimationFrame(loop);return()=>cancelAnimationFrame(raf)}
+
+/* ----- charades ----- */
+function charades(root){
+ let cur=0,score=[0,0,0,0],pool=shuffle(WORDS),left=45,tm,word='',done=0;
+ const nextWord=()=>{if(!pool.length)pool=shuffle(WORDS);return pool.pop()};
+ function ready(){clearInterval(tm);root.innerHTML=`<div class="wrap">${sb(score)}<div class="card res"><p class="hint">ახლა ჯერი არის</p><div class="who" style="color:${G[cur].c}">${G[cur].n}</div><p class="hint">დანარჩენებო, ეკრანს ნუ უყურებთ! მხოლოდ მოთამაშე ხედავს სიტყვას.</p><button class="big" id="cs">ბარათის ჩვენება</button></div><button class="ghost" id="ce">თამაშის დასრულება</button></div>`;$('#cs',root).onclick=play;$('#ce',root).onclick=fin}
+ function play(){left=45;word=nextWord();snd(800,.2,'triangle');root.innerHTML=`<div class="wrap">${sb(score)}<div class="cd" id="ct" style="font-size:64px;animation:none">45</div><div class="card q" style="color:${G[cur].c}">${word}</div><div class="row"><button class="pbtn" style="--c:var(--mint);padding:16px 22px" id="cy">გამოიცნეს ✓</button><button class="ghost" id="cn">შემდეგი სიტყვა ›</button></div></div>`;
+  $('#cy',root).onclick=()=>{score[cur]++;burst(W/2,H*.4,40,[G[cur].c,'#fff'],{speed:7});jingle();word=nextWord();$('.q',root).textContent=word;$('#cy',root).blur()};
+  $('#cn',root).onclick=()=>{word=nextWord();$('.q',root).textContent=word;snd(300,.08)};
+  tm=setInterval(()=>{left--;const ct=$('#ct',root);if(ct)ct.textContent=left;if(left<=5)snd(900,.06,'square',.04);if(left<=0){clearInterval(tm);cur=(cur+1)%4;done++;snd(200,.5,'sawtooth',.06);toast('დრო დასრულდა! გადაეცი ტელეფონი შემდეგს');ready()}},1000)}
+ function fin(){clearInterval(tm);const m=Math.max(...score),w=G.filter((g,i)=>score[i]===m);confetti();root.innerHTML=`<div class="wrap">${sb(score)}<div class="card res"><div class="who" style="color:${w[0].c}">${m?w.map(x=>x.n).join(' და '):'ყველა მოგებულია'}</div><p class="q">${m?'ღამის საუკეთესო მსახიობი!':'მთავარია, რომ გვეცინა!'}</p></div><button class="big" id="ca">თავიდან</button></div>`;$('#ca',root).onclick=()=>charades(root)}
+ ready();return()=>clearInterval(tm)}
+
+/* ----- oracle ----- */
+function oracle(root){
+ let mode='f';
+ root.innerHTML=`<div class="wrap"><div class="seg"><button class="on" data-m="f">ბედისწერა</button><button data-m="c">კომპლიმენტი</button></div><div class="ball" id="ball"></div><div class="oracle" id="ot">აირჩიე სახელი და ბურთს ჰკითხე</div><div class="pick">${G.map((g,k)=>`<button class="pbtn" style="--c:${g.c}" data-k="${k}">${g.n}</button>`).join('')}</div></div>`;
+ root.onclick=e=>{const s=e.target.closest('.seg button');if(s){mode=s.dataset.m;$$('.seg button',root).forEach(b=>b.classList.toggle('on',b===s));return}
+  const b=e.target.closest('.pbtn');if(!b)return;const g=G[+b.dataset.k],ball=$('#ball',root),ot=$('#ot',root);ot.textContent='...';ball.classList.remove('shake');void ball.offsetWidth;ball.classList.add('shake');[200,260,330].forEach((f,i)=>setTimeout(()=>snd(f,.12,'sawtooth',.04),i*250));
+  setTimeout(()=>{ot.style.color=g.c;ot.style.animation='none';void ot.offsetWidth;ot.style.animation='';ot.textContent=mode==='f'?`${g.n}, ${pick(FORT)}`:pick(COMP).replace('{n}',g.n);burst(W/2,H*.35,40,[g.c,'#fff'],{shapes:['s','h'],speed:6});jingle()},1100)}}
+
+/* ---------- missions ---------- */
+let doneM=new Set(store.get('missions',[]));
+function renderM(){$('#mlist').innerHTML=MIS.map((m,i)=>`<li><button class="${doneM.has(i)?'d':''}" data-i="${i}"><span class="box">✓</span><span>${m}</span></button></li>`).join('');const p=doneM.size/MIS.length;$('#mprog').style.width=p*100+'%';$('#sMis').textContent=`${doneM.size}/${MIS.length}`}
+renderM();
+$('#mlist').onclick=e=>{const b=e.target.closest('button');if(!b)return;const i=+b.dataset.i;if(doneM.has(i))doneM.delete(i);else{doneM.add(i);burst(e.clientX,e.clientY,40,undefined,{speed:7});snd(600+doneM.size*50,.15,'triangle')}store.set('missions',[...doneM]);renderM();if(doneM.size===MIS.length)setTimeout(finale,500)};
+function finale(){$('#finale').hidden=false;$('#fp').textContent='მარი, ელენე, ნინო და ანი, თქვენ ყველა მისია შეასრულეთ. ეს ღამე ოფიციალურად ლეგენდად ითვლება!';confetti();setTimeout(confetti,1800)}
+$('#fx2').onclick=()=>{$('#finale').hidden=true};
+
+/* start */
+go(location.hash.slice(1)||'home');
+</script>
+</body>
+</html>
